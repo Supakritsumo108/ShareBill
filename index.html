@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>หารดิ - ShareBill Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Brand Header -->
+        <div class="brand-header">
+            <span class="brand-th">หารดิ</span>
+            <span class="brand-divider">|</span>
+            <span class="brand-en">ShareBill</span>
+        </div>
+
+        <!-- Main Display -->
+        <div class="display-section">
+            <div class="display-header">ยอดบิลทั้งหมด</div>
+            <div class="display-calculation" id="display-calc"></div>
+            <div class="display-value" id="display-value">฿ 0</div>
+        </div>
+
+        <!-- Options Section -->
+        <div class="options-section">
+            <div class="split-row">
+                <div class="input-group">
+                    <div class="stepper">
+                        <i data-lucide="users" class="inner-icon"></i>
+                        <button class="icon-btn small" onclick="updatePeople(-1)"><i data-lucide="minus"></i></button>
+                        <span id="people-count">2</span>
+                        <button class="icon-btn small" onclick="updatePeople(1)"><i data-lucide="plus"></i></button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <i data-lucide="heart" class="inner-icon"></i>
+                        <input type="number" id="tip-amount" class="input-field" placeholder="เพิ่มทิป" oninput="calculateResult()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div class="result-section">
+            <div class="result-main">
+                <div class="result-item">
+                    <span class="result-label">ยอดรวม</span>
+                    <span class="result-value" id="final-total">0.00</span>
+                </div>
+                <div class="result-item highlight">
+                    <span class="result-label">จ่ายคนละ</span>
+                    <span class="result-value per-person" id="per-person">0.00</span>
+                </div>
+            </div>
+
+            <div class="rounding-options">
+                <button class="btn-outline" onclick="roundAmount('up')">ปัดขึ้น</button>
+                <button class="btn-outline" onclick="roundAmount('ten')">เต็ม 10</button>
+                <button class="btn-outline" onclick="roundAmount('hundred')">เต็ม 100</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-primary" onclick="copyResult()">
+                    <i data-lucide="copy"></i>
+                    คัดลอกผลลัพธ์
+                </button>
+                <button class="btn-secondary share-btn" onclick="shareResult()">
+                    <i data-lucide="share-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Keypad -->
+        <div class="keypad-section">
+            <button class="key func" onclick="inputKey('AC')">AC</button>
+            <button class="key func" onclick="inputKey('C')"><i data-lucide="delete"></i></button>
+            <button class="key op" onclick="inputKey('/')">÷</button>
+            <button class="key op" onclick="inputKey('*')">×</button>
+
+            <button class="key num" onclick="inputKey('7')">7</button>
+            <button class="key num" onclick="inputKey('8')">8</button>
+            <button class="key num" onclick="inputKey('9')">9</button>
+            <button class="key op" onclick="inputKey('-')">-</button>
+
+            <button class="key num" onclick="inputKey('4')">4</button>
+            <button class="key num" onclick="inputKey('5')">5</button>
+            <button class="key num" onclick="inputKey('6')">6</button>
+            <button class="key op" onclick="inputKey('+')">+</button>
+
+            <button class="key num" onclick="inputKey('1')">1</button>
+            <button class="key num" onclick="inputKey('2')">2</button>
+            <button class="key num" onclick="inputKey('3')">3</button>
+            <button class="key op enter-btn" style="grid-row: span 2;" onclick="inputKey('=')">=</button>
+
+            <button class="key num zero-btn" style="grid-column: span 2;" onclick="inputKey('0')">0</button>
+            <button class="key num" onclick="inputKey('.')">.</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
